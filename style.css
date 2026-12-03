@@ -597,3 +597,11 @@ html.modal-open, html.modal-open body { overflow: hidden; }
     transition-duration: .01ms !important;
   }
 }
+
+/* Korean word in the title */
+.ko-word {
+  font-family: var(--serif-kr);
+  font-weight: 500;
+  font-size: .8em;
+  letter-spacing: 0;
+}
