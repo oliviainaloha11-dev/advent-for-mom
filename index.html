@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24 Days for Mom</title>
+  <meta name="description" content="a little something every day until Christmas">
+  <meta name="theme-color" content="#13241a">
+
+  <!-- Link preview card (Messages, email, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="24 Days for Mom">
+  <meta property="og:description" content="a little something every day until Christmas">
+  <meta property="og:image" content="https://oliviainaloha11-dev.github.io/advent-for-mom/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A dark green advent house with gold trim and the words 24 Days for Mom">
+  <meta property="og:url" content="https://oliviainaloha11-dev.github.io/advent-for-mom/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="24 Days for Mom">
+  <meta name="twitter:description" content="a little something every day until Christmas">
+  <meta name="twitter:image" content="https://oliviainaloha11-dev.github.io/advent-for-mom/og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <button id="snow-toggle" class="snow-toggle" type="button" aria-pressed="true">
+    <span aria-hidden="true">❄</span>
+    <span class="snow-toggle__label">snow on</span>
+  </button>
+
+  <header class="site-header">
+    <p id="preview-badge" class="preview-badge" hidden>preview mode · nothing is saved</p>
+    <h1>24 Days for Mom</h1>
+    <svg class="flourish" viewBox="0 0 220 18" aria-hidden="true" focusable="false">
+      <path d="M4 9 H86 M134 9 H216" stroke="currentColor" stroke-width="0.8" fill="none"/>
+      <path d="M96 9 c4 -6 10 -6 14 0 c4 6 10 6 14 0 c-4 -6 -10 -6 -14 0 c-4 6 -10 6 -14 0 z" stroke="currentColor" stroke-width="0.8" fill="none"/>
+      <circle cx="90" cy="9" r="1.4" fill="currentColor"/>
+      <circle cx="130" cy="9" r="1.4" fill="currentColor"/>
+    </svg>
+    <p class="subtitle">a little something every day until Christmas</p>
+  </header>
+
+  <main>
+    <div class="house">
+      <!-- Roof, chimney and wreath -->
+      <svg class="roof" viewBox="0 0 600 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1f3d2c"/>
+            <stop offset="1" stop-color="#142a1e"/>
+          </linearGradient>
+          <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6a1a27"/>
+            <stop offset="1" stop-color="#4c101b"/>
+          </linearGradient>
+        </defs>
+        <!-- chimney -->
+        <rect x="430" y="40" width="40" height="100" fill="url(#brick)"/>
+        <rect x="424" y="32" width="52" height="12" fill="#4c101b" stroke="#C9A961" stroke-width="1"/>
+        <path d="M430 62 H470 M430 84 H470 M430 106 H470 M450 44 V62 M440 62 V84 M460 84 V106 M450 106 V128" stroke="#3d0c15" stroke-width="1.2"/>
+        <!-- roof -->
+        <polygon points="0,188 300,14 600,188" fill="#5C1420"/>
+        <polygon points="14,184 300,22 586,184" fill="url(#roofGrad)"/>
+        <polyline points="22,180 300,30 578,180" fill="none" stroke="#C9A961" stroke-width="1.1"/>
+        <!-- a dusting of snow along the eaves -->
+        <path d="M2 187 L300 15 L598 187" fill="none" stroke="#F5EDE0" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+        <!-- wreath -->
+        <g transform="translate(300 118)">
+          <circle r="36" fill="none" stroke="#C9A961" stroke-width="0.9" opacity="0.6"/>
+          <circle r="25" fill="none" stroke="#2f5a3f" stroke-width="12"/>
+          <circle r="25" fill="none" stroke="#3e7050" stroke-width="5" stroke-dasharray="3 5"/>
+          <circle cx="-14" cy="-19" r="2.6" fill="#a8293b"/>
+          <circle cx="20" cy="-14" r="2.6" fill="#a8293b"/>
+          <circle cx="23" cy="9" r="2.6" fill="#a8293b"/>
+          <circle cx="-23" cy="8" r="2.6" fill="#a8293b"/>
+          <circle cx="-6" cy="24" r="2.6" fill="#a8293b"/>
+          <!-- bow -->
+          <path d="M0 22 C-8 14 -20 16 -16 26 C-13 32 -4 27 0 22 Z" fill="#7a1c2b"/>
+          <path d="M0 22 C8 14 20 16 16 26 C13 32 4 27 0 22 Z" fill="#7a1c2b"/>
+          <path d="M-2 23 L-9 40 M2 23 L9 40" stroke="#7a1c2b" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cy="22" r="3" fill="#C9A961"/>
+        </g>
+      </svg>
+
+      <div class="facade">
+        <div id="drawers" class="drawers" role="list" aria-label="Advent drawers, days 1 to 23"></div>
+        <div id="drawer-24-slot" class="drawer-24-slot"></div>
+      </div>
+      <div class="plinth" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>made with love by your daughter ♡</p>
+  </footer>
+
+  <!-- Gentle message for drawers that aren't ready yet -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- The card that comes out of the drawer -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <article class="card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+      <div class="card__bar">
+        <button class="card__close" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="card__body">
+        <p id="card-date" class="card__date"></p>
+        <h2 id="card-title" class="card__title"></h2>
+        <svg class="card__flourish" viewBox="0 0 160 20" aria-hidden="true" focusable="false">
+          <path d="M6 10 H58 M102 10 H154" stroke="currentColor" stroke-width="0.8"/>
+          <path d="M80 3 L84 10 L80 17 L76 10 Z" fill="none" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M66 10 c3 -4 7 -4 9 0 M94 10 c-3 -4 -7 -4 -9 0" fill="none" stroke="currentColor" stroke-width="0.8"/>
+        </svg>
+        <p id="card-poem" class="card__poem"></p>
+        <p id="card-author" class="card__author"></p>
+      </div>
+    </article>
+  </div>
+
+  <script src="days.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
