@@ -26,6 +26,15 @@ An online advent calendar made as a Christmas gift. A dark-green house holds 24 
 
 Plain HTML, CSS and JavaScript. No frameworks and no build step.
 
+**Not published** (kept in `dev/`, which `.gitignore` leaves out of the repo):
+
+| File | What it's for |
+| --- | --- |
+| `dev/og-image-source.html` | The page `og-image.png` was drawn from. Open it in Chrome and screenshot it at 1200×630 to remake the image. |
+| `dev/verify-quotes.js` | Checks every passage in `days.js` word for word against Project Gutenberg texts: `node dev/verify-quotes.js <folder of pg<ID>.txt files>`. The book IDs are listed in the script. |
+
+Local folder: `~/Desktop/claude/advent-for-mom/`.
+
 ## Editing the content
 
 Everything shown in the cards lives in `days.js`. Each day looks like this:
